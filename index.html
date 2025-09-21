@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Suporter - Marmut Matrix</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --coklat-tua: #3E2723;
+            --coklat-sedang: #5D4037;
+            --coklat-muda: #8D6E63;
+            --krem: #D7CCC8;
+            --krem-muda: #EFEBE9;
+            --emas: #FFD700;
+            --bg-gradient: linear-gradient(135deg, #3E2723 0%, #5D4037 50%, #8D6E63 100%);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            
+            /* Light mode variables */
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --section-bg: #ffffff;
+            --nav-bg: linear-gradient(135deg, #3E2723 0%, #5D4037 50%, #8D6E63 100%);
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --card-bg: #2d2d2d;
+            --section-bg: #252525;
+            --nav-bg: linear-gradient(135deg, #2c1b16 0%, #3d2921 50%, #4d3a33 100%);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+        }
+
+        .theme-toggle i {
+            font-size: 24px;
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--nav-bg);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img-container {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--emas);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--krem);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logo-img-container:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px var(--emas);
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-logo-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .nav-item:hover {
+            background-color: var(--emas);
+            color: var(--coklat-tua);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Header */
+        header {
+            background: var(--nav-bg);
+            padding: 60px 0 40px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .main-logo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--emas);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+            background: var(--krem);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+            100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+        }
+
+        .main-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Intro Section */
+        .intro {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--section-bg);
+            color: var(--text-color);
+            margin: 40px 0;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* Event Title */
+        .event-title {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(45deg, var(--coklat-tua), var(--coklat-sedang));
+            color: white;
+            margin: 40px 0;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .event-title h1 {
+            font-size: 42px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .event-title p {
+            font-size: 20px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            padding: 20px 0 50px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-color);
+            font-size: 32px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .gallery-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--bg-gradient);
+            border-radius: 2px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 320px;
+            background-color: var(--card-bg);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 25px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Coming Soon */
+        .coming-soon {
+            text-align: center;
+            margin: 60px 0;
+            padding: 50px 40px;
+            background: var(--nav-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            color: white;
+        }
+
+        .coming-soon h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .coming-soon-img {
+            max-width: 450px;
+            width: 100%;
+            height: 280px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px dashed var(--emas);
+        }
+
+        .coming-soon-img i {
+            font-size: 70px;
+            color: var(--krem);
+            opacity: 0.7;
+        }
+
+        .coming-soon p {
+            margin-top: 25px;
+            font-size: 18px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--coklat-tua);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 40px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .social-icons {
+            margin-bottom: 25px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 24px;
+            margin: 0 10px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--emas);
+            color: var(--coklat-tua);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--coklat-tua);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-item {
+                width: 100%;
+                text-align: center;
+                margin: 5px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                color: white;
+                font-size: 28px;
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+            
+            .event-title h1 {
+                font-size: 32px;
+            }
+            
+            .main-logo {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .logo-text {
+                font-size: 28px;
+            }
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <div class="logo-img-container">
+                    <img class="logo-img" id="smallLogo" src="https://via.placeholder.com/100x100/3E2723/FFFFFF/?text=MM" alt="Logo Marmut Matrix">
+                </div>
+                <div class="nav-logo-text">Marmut Matrix</div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-item active">Beranda</a>
+                <a href="#" class="nav-item">Tentang</a>
+                <a href="#" class="nav-item">Galeri</a>
+                <a href="#" class="nav-item">Event</a>
+                <a href="#" class="nav-item">Kontak</a>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <div class="main-logo">
+                    <img class="main-logo-img" id="mainLogo" src="https://via.placeholder.com/200x200/3E2723/FFFFFF/?text=Marmut+Matrix" alt="Logo Marmut Matrix">
+                </div>
+                <div class="logo-text">Marmut Matrix</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p>MARMUT adalah komunitas suporter yang lahir dari semangat kebersamaan, persaudaraan, dan loyalitas tanpa batas. Kami hadir bukan sekadar untuk mendukung, tetapi juga untuk menjaga solidaritas, menghidupkan atmosfer positif, dan membangun rasa cinta pada kebersamaan.
+
+Dengan semangat “Satu Hati, Satu Suara, Satu Jiwa”, Marmut selalu ada di garis depan: bernyanyi, berteriak, dan berdiri tegak demi kebanggaan bersama.</p>
+        </section>
+
+        <section class="event-title">
+            <h1>EVENT SMANUVERS 2025</h1>
+           </p>
+        </section>
+
+        <section class="gallery-section">
+            <h2 class="gallery-title">Galeri Kegiatan</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img class="gallery-img" src="https://i.top4top.io/p_3551tir7m1.jpg" alt="Suporter 1">
+                    <div class="gallery-overlay">
+                        <h3>Semangat Persatuan</h3>
+                        <p>Kebersamaan di tribune </p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img class="gallery-img" src="https://f.top4top.io/p_3551p9xju1.jpg" alt="Suporter 2">
+                    <div class="gallery-overlay">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img class="gallery-img" src="https://g.top4top.io/p_35511mncf1.jpg" alt="Suporter 3">
+                    <div class="gallery-overlay">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img class="gallery-img" src="https://e.top4top.io/p_3551o54tw1.jpg" alt="Suporter 4">
+                    <div class="gallery-overlay">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img class="gallery-img" src="https://d.top4top.io/p_3551bi3pm1.jpg" alt="Suporter 5">
+                    <div class="gallery-overlay">
+                        <h3>semangat persatuan</h3>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="coming-soon">
+            <h2>Coming Soon</h2>
+            <div class="coming-soon-img">
+                <i class="fas fa-camera"></i>
+            </div>
+            <p>Foto-foto eksklusif akan segera hadir. Nantikan momen spesial kami berikutnya!</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>&copy; 2025 Marmut Matrix Suporter - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle Functionality
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Animation for gallery items
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach((item, index) => {
+                item.style.transitionDelay = `${index * 0.1}s`;
+            });
+            
+            // Animation for coming soon image
+            const comingSoon = document.querySelector('.coming-soon-img');
+            setInterval(() => {
+                comingSoon.style.transform = comingSoon.style.transform === 'scale(1.05)' ? 'scale(1)' : 'scale(1.05)';
+            }, 1500);
+        });
+
+        // Ganti URL logo di sini
+        const customLogoUrl = "https://l.top4top.io/p_3551muduh1.jpg";
+        
+        // Set logo dari URL yang ditentukan
+        document.getElementById('mainLogo').src = customLogoUrl;
+        document.getElementById('smallLogo').src = customLogoUrl;
+    </script>
+</body>
+</html>
